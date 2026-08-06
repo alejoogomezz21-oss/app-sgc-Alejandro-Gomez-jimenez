@@ -1,14 +1,26 @@
-
-import './App.css'
-import AppRoutes from './routes/AppRoutes';
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Sidebar from './components/Sidebar';
+import Dashboard from './pages/Dashboard';
+import Students from './pages/Students';
+import Courses from './pages/Courses';
+import Enrollments from './pages/Enrollments';
 
 function App() {
-  
   return (
     <BrowserRouter>
-      <AppRoutes />
+      <div>
+        <Sidebar />
+        <main>
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/students" element={<Students />} />
+            <Route path="/courses" element={<Courses />} />
+            <Route path="/enrollments" element={<Enrollments />} />
+          </Routes>
+        </main>
+      </div>
     </BrowserRouter>
   );
 }
+
 export default App;
