@@ -1,16 +1,33 @@
 import { NavLink } from 'react-router-dom';
+import './Sidebar.css'; // Asegúrate de que la ruta a tu CSS sea correcta (según tu captura, Sidebar.css está en la misma carpeta components o ajusta la ruta)
 
-function Sidebar() {
+const Sidebar = () => {
   return (
-    <nav>
-      <ul>
-        <li><NavLink to="/">Dashboard</NavLink></li>
-        <li><NavLink to="/students">Students</NavLink></li>
-        <li><NavLink to="/courses">Courses</NavLink></li>
-        <li><NavLink to="/enrollments">Enrollments</NavLink></li>
-      </ul>
-    </nav>
+    <aside className="sidebar">
+      <div className="sidebar-brand">
+        <h2>App-SGC</h2>
+        <span>Gestión Escolar</span>
+      </div>
+
+      <nav className="sidebar-nav">
+        <NavLink to="/" end className={({ isActive }) => isActive ? 'nav-item active' : 'nav-item'}>
+          <span>Dashboard</span>
+        </NavLink>
+
+        <NavLink to="/students" className={({ isActive }) => isActive ? 'nav-item active' : 'nav-item'}>
+          <span>Estudiantes</span>
+        </NavLink>
+
+        <NavLink to="/courses" className={({ isActive }) => isActive ? 'nav-item active' : 'nav-item'}>
+          <span>Cursos</span>
+        </NavLink>
+
+        <NavLink to="/enrollments" className={({ isActive }) => isActive ? 'nav-item active' : 'nav-item'}>
+          <span>Matrículas</span>
+        </NavLink>
+      </nav>
+    </aside>
   );
-}
+};
 
 export default Sidebar;

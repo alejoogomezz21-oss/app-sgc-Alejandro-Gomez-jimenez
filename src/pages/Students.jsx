@@ -1,9 +1,26 @@
-function Students() {
-  return (
-    <div className="flex items-center justify-center h-screen bg-gray-100">
-      <h1>Students</h1>
-    </div>
-  )
-}
+import Nav from "../components/Nav"
+import Footer  from "../components/Footer"
+import Header from "../components/Header"
 
-export default Students;
+function Students(){
+    return (
+ 
+        <div className="min-h-screen flex flex-col bg-slate-100">
+          <header>
+          <Nav />
+          <Header
+            title="Students"
+            description="Manage your students"
+            txtButton="Nuevo estudiante"
+          />
+          </header>
+          <main className="flex-1 p-4">
+            <h2>Students</h2>
+          </main>
+          <Footer />
+        </div>
+    )
+   
+}
+ 
+export default Students
