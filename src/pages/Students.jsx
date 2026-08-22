@@ -1,5 +1,4 @@
 import Nav from "../components/Nav"
-import Footer  from "../components/Footer"
 import Header from "../components/Header"
 
 function Students(){
@@ -17,7 +16,6 @@ function Students(){
           <main className="flex-1 p-4">
             <h2>Students</h2>
           </main>
-          <Footer />
         </div>
     )
    

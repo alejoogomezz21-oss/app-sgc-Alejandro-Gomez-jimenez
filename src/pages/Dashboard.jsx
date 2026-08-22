@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../services/supabase'
 import StatCard from '../components/StatCard'
-
 function Dashboard() {
   const [totals, setTotals] = useState({ students: 0, courses: 0, enrollments: 0 })
 
   useEffect(() => {
     async function fetchTotals() {
-      // Trae el total de registros de cada tabla
       const { count: studentCount } = await supabase.from('students').select('*', { count: 'exact', head: true })
       const { count: courseCount } = await supabase.from('courses').select('*', { count: 'exact', head: true })
       const { count: enrollmentCount } = await supabase.from('enrollments').select('*', { count: 'exact', head: true })

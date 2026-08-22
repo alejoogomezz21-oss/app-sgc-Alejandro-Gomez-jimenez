@@ -1,6 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import './Sidebar.css'; // Asegúrate de que la ruta a tu CSS sea correcta (según tu captura, Sidebar.css está en la misma carpeta components o ajusta la ruta)
-
+import './Sidebar.css';
 const Sidebar = () => {
   return (
     <aside className="sidebar">
