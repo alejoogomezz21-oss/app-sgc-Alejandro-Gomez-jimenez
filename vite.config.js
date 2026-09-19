@@ -11,4 +11,20 @@ export default defineConfig({
     babel({ presets: [reactCompilerPreset()] }),
   
   ],
+
+  server: {
+    proxy: {
+      '/backend': {
+        target: 'http://localhost:8080',
+
+        changeOrigin: true,
+
+        secure: false,
+
+        rewrite: (path) => path.replace(/^\/backend/, ''),
+      },
+    }
+  }
+
+
 })

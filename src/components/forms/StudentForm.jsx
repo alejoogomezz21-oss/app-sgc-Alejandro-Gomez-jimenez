@@ -1,11 +1,24 @@
-import { useFormState } from '../../hooks/useFormState'; // Ajusta la ruta si es necesario
-
-export default function StudentForm({ onSave, onClose }) {
-  const { formData, handleChange } = useFormState({
-    first_name: '',
-    last_name: '',
+import { useEffect } from 'react';
+import { useFormState } from '../../hooks/useFormState'; 
+export default function StudentForm({ initialData, onSave, onClose }) {
+  const { formData, handleChange, setFormData } = useFormState({
+    firstName: '',
+    lastName: '',
     email: '',
+    birthDate: '',
   });
+
+  // Si initialData trae un estudiante (modo edición), rellenamos el formulario
+  useEffect(() => {
+    if (initialData) {
+      setFormData({
+        firstName: initialData.firstName || '',
+        lastName: initialData.lastName || '',
+        email: initialData.email || '',
+        birthDate: initialData.birthDate || '',
+      });
+    }
+  }, [initialData, setFormData]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -13,64 +26,66 @@ export default function StudentForm({ onSave, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-white rounded-xl shadow-lg max-w-md w-full p-6">
-        <h3 className="text-xl font-bold mb-4 text-slate-800">Registrar Nuevo Estudiante</h3>
-        
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-slate-700">Nombre</label>
-            <input
-              type="text"
-              name="first_name"
-              value={formData.first_name}
-              onChange={handleChange}
-              required
-              className="w-full mt-1 p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-slate-700">Apellido</label>
-            <input
-              type="text"
-              name="last_name"
-              value={formData.last_name}
-              onChange={handleChange}
-              required
-              className="w-full mt-1 p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-slate-700">Correo</label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-              className="w-full mt-1 p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
-            />
-          </div>
-
-          <div className="flex justify-end gap-3 mt-6">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 bg-slate-200 text-slate-700 rounded-lg hover:bg-slate-300 transition"
-            >
-              Cancelar
-            </button>
-            <button
-              type="submit"
-              className="px-4 py-2 bg-purple-700 text-white rounded-lg hover:bg-purple-800 transition"
-            >
-              Guardar
-            </button>
-          </div>
-        </form>
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div>
+        <label className="block text-sm font-medium text-gray-700">Nombre</label>
+        <input
+          type="text"
+          name="firstName"
+          value={formData.firstName}
+          onChange={handleChange}
+          required
+          className="mt-1 block w-full border border-gray-300 rounded-md p-2"
+        />
       </div>
-    </div>
+      <div>
+        <label className="block text-sm font-medium text-gray-700">Apellido</label>
+        <input
+          type="text"
+          name="lastName"
+          value={formData.lastName}
+          onChange={handleChange}
+          required
+          className="mt-1 block w-full border border-gray-300 rounded-md p-2"
+        />
+      </div>
+      <div>
+        <label className="block text-sm font-medium text-gray-700">Correo</label>
+        <input
+          type="email"
+          name="email"
+          value={formData.email}
+          onChange={handleChange}
+          required
+          className="mt-1 block w-full border border-gray-300 rounded-md p-2"
+        />
+      </div>
+      <div>
+        <label className="block text-sm font-medium text-gray-700">Fecha de nacimiento</label>
+        <input
+          type="date"
+          name="birthDate"
+          value={formData.birthDate}
+          onChange={handleChange}
+          className="mt-1 block w-full border border-gray-300 rounded-md p-2"
+        />
+      </div>
+
+      <div className="flex justify-end space-x-2 pt-2">
+        <button
+          type="button"
+          onClick={onClose}
+          className="bg-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-400"
+        >
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          className="bg-purple-600 text-white px-4 py-2 rounded-md hover:bg-purple-700"
+        >
+          Guardar
+        </button>
+      </div>
+    </form>
   );
 }
